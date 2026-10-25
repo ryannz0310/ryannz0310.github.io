@@ -320,6 +320,54 @@ h1, h2, h3, p { margin: 0; }
 .pitch.played .pitch-hint { opacity: 0; }
 @media (max-width: 760px) { .pitch { height: auto; aspect-ratio: 3 / 4; } .shot-type { padding: 10px 13px; } }
 
+
+/* Active section in the top nav */
+.top nav a.is-active { opacity: 1; color: var(--white); }
+.top nav a.is-active::after { transform: scaleX(1); }
+
+/* Phone and tablet menu */
+.menu-btn { display: none; margin-left: auto; width: 46px; height: 46px; border: 0; background: transparent; color: var(--white); cursor: pointer; position: relative; z-index: 2; }
+.menu-btn i { position: absolute; left: 11px; right: 11px; height: 2px; background: currentColor; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .2s; }
+.menu-btn i:nth-child(1) { top: 17px; } .menu-btn i:nth-child(2) { top: 27px; right: 19px; }
+body.menu-open .menu-btn i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+body.menu-open .menu-btn i:nth-child(2) { transform: translateY(-5px) rotate(-45deg); right: 11px; }
+.menu { position: fixed; inset: 0; z-index: 45; display: grid; align-content: center; gap: 4px; padding: 90px var(--gutter) 40px; background: radial-gradient(80% 60% at 80% 10%, rgba(var(--accent-rgb), .35), transparent 70%), rgba(var(--black-rgb), .97); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.menu a { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; font: italic 900 clamp(32px, 9vw, 54px)/1.05 var(--f-display); text-transform: uppercase; text-decoration: none; color: var(--white); transform: translateY(18px); opacity: 0; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s, color .25s; }
+.menu a small { font: 700 12px/1 var(--f-body); letter-spacing: .12em; color: var(--accent-hi); }
+.menu a.is-active { color: var(--accent-hi); }
+.menu .menu-mail { margin-top: 26px; font: 700 13px/1.4 var(--f-body); letter-spacing: .06em; text-transform: none; color: var(--ice); }
+body.menu-open { overflow: hidden; }
+body.menu-open .menu { opacity: 1; visibility: visible; }
+body.menu-open .menu a { transform: none; opacity: 1; }
+body.menu-open .menu a:nth-child(1) { transition-delay: 0.04s; }
+body.menu-open .menu a:nth-child(2) { transition-delay: 0.08s; }
+body.menu-open .menu a:nth-child(3) { transition-delay: 0.12s; }
+body.menu-open .menu a:nth-child(4) { transition-delay: 0.16s; }
+body.menu-open .menu a:nth-child(5) { transition-delay: 0.20s; }
+body.menu-open .menu a:nth-child(6) { transition-delay: 0.24s; }
+body.menu-open .menu a:nth-child(7) { transition-delay: 0.28s; }
+body.menu-open .menu a:nth-child(8) { transition-delay: 0.32s; }
+body.menu-open .menu a:nth-child(9) { transition-delay: 0.36s; }
+@media (max-width: 960px) { .menu-btn { display: block; } }
+
+/* Lightbox controls */
+dialog.lb { cursor: default; }
+dialog.lb img { transition: opacity .25s; user-select: none; -webkit-user-drag: none; touch-action: pan-y; }
+dialog.lb img.swap { opacity: 0; }
+.lb-btn { position: fixed; top: 50%; width: 54px; height: 54px; margin-top: -27px; display: grid; place-items: center; border: 2px solid rgba(var(--ice-rgb), .45); background: rgba(var(--black-rgb), .5); color: var(--white); cursor: pointer; transform: skewX(-10deg); transition: background .25s, border-color .25s; }
+.lb-btn svg { width: 20px; height: 20px; transform: skewX(10deg); }
+.lb-btn:hover { background: var(--accent); border-color: var(--accent); }
+.lb-prev { left: clamp(10px, 3vw, 40px); } .lb-next { right: clamp(10px, 3vw, 40px); }
+.lb-close { position: fixed; top: 18px; right: 18px; width: 48px; height: 48px; border: 0; background: transparent; color: var(--white); font: 300 40px/1 var(--f-body); cursor: pointer; }
+.lb-count { font: italic 900 14px/1 var(--f-display); letter-spacing: .1em; color: var(--accent-hi); }
+@media (max-width: 760px) { .lb-btn { top: auto; bottom: 22px; margin-top: 0; width: 48px; height: 48px; } }
+
+/* Swipe dots for the trophy cabinet on phones */
+.dots { display: none; justify-content: center; gap: 8px; margin-top: 18px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(var(--ice-rgb), .25); transition: background .25s, width .25s; }
+.dots i.on { width: 22px; border-radius: 4px; background: var(--accent-hi); }
+@media (max-width: 760px) { .dots { display: flex; } }
+
 /* Trophy cabinet */
 .cabinet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px; perspective: 1000px; }
 .trophy { position: relative; padding: 30px 26px 28px; background: var(--pattern), linear-gradient(165deg, var(--card-1), var(--card-2) 75%); border: 1px solid var(--line); transform-style: preserve-3d; transition: transform .25s ease, border-color .3s; will-change: transform; overflow: hidden; }
@@ -450,7 +498,9 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
 <header class="top" id="top">
   <a class="brand" href="#home"><b>RYAN <i>#7</i></b><span>Sport portfolio</span></a>
   <nav aria-label="Sections"><a href="#stats">Stats</a><a href="#highlights">Highlights</a><a href="#seasons">Seasons</a><a href="#squad">Squad</a><a href="#trophies">Trophies</a><a href="#roster">Roster</a><a href="#gallery">Match day</a><a href="#contact">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>
+<nav class="menu" id="menu" aria-label="Menu"></nav>
 <div class="kickbar" aria-hidden="true"><i></i><svg class="kb-ball" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.2" fill="#fff" stroke="#1a1026" stroke-width="1"/><path d="M10 6.2l3.6 2.6-1.4 4.2H7.8L6.4 8.8z" fill="#1a1026"/><path d="M10 6.2V1.2M13.6 8.8l4.6-1.6M12.2 13l2.8 4M7.8 13L5 17M6.4 8.8L1.8 7.2" stroke="#1a1026" stroke-width="1"/></svg><span class="kb-goal"></span></div>
 
 <main>
@@ -553,6 +603,7 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
   <div class="wrap">
     <div class="sec-head flip"><h2 class="sec-title" data-rise>Trophy <em>cabinet</em></h2><p class="sec-note" data-rise>Every title, with the level it was won at and the season it came in.</p></div>
     <div class="cabinet" id="cabinet"></div>
+    <div class="dots" id="cabDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -639,7 +690,7 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
 
 <footer><span>Nguyen Duc Toan · #7</span><span>Sport portfolio · 2026</span></footer>
 
-<dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+<dialog class="lb" id="lb"><button class="lb-close" type="button" aria-label="Close">&times;</button><button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p><span class="lb-count" id="lbCount"></span><button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></dialog>
 
 <script>
 /* ---------- Content: only what the certificates, trophy photos and résumé show ---------- */
@@ -709,14 +760,17 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const CUP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8M9 18h6"/></svg>';
 const TROPHY = '<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 8h24v14a12 12 0 0 1-24 0V8z" fill="currentColor" fill-opacity=".18"/><path d="M20 13H11a8 8 0 0 0 9 10M44 13h9a8 8 0 0 1-9 10M32 34v9M24 56h16M26 43h12v13H26z"/></svg>';
-const pic = ([src, cap], cls) => `<button class="${cls}" data-src="${esc(src)}" data-cap="${esc(cap)}"><img src="${esc(src)}" alt="${esc(cap)}" loading="lazy"></button>`;
+/* Phones and normal screens get an 800px copy; the lightbox still opens the full-size file */
+const SMALL = new Set("g07-cup,g07-medals,g09-cup,g09-team-hoop,g09-trophies,g10-attacking,g10-challenge,g10-defending,g10-dribbling-3,g10-duel,g10-goal,g10-highfive-bw,g10-lineup,g10-no7-back,g10-no7-on-pitch,g10-support,g11-coach,g11-cup,g11-huddle,g11-no7-cup,g11-players-cup,g11-sports-week,g11-sw-action,g11-year-end,hero-player,sf-award,sf-board,sf-celebrate,sf-gold,sf-huddle,sf-pitch,sf-stands,v10-both,v10-cup,v10-lineup,v10-podium,vo-team".split(","));
+const srcset = (src, sizes) => { const n = src.replace(/^img\//, "").replace(/\.webp$/, ""); return SMALL.has(n) ? ` srcset="img/sm/${n}.webp 800w, ${esc(src)} 1600w" sizes="${sizes}"` : ""; };
+const pic = ([src, cap], cls, sizes = "(max-width: 900px) 90vw, 50vw") => `<button class="${cls}" data-src="${esc(src)}" data-cap="${esc(cap)}"><img src="${esc(src)}"${srcset(src, sizes)} alt="${esc(cap)}" loading="lazy" decoding="async"></button>`;
 
 $("#ticker").innerHTML = [...TITLES, ...TITLES].map(x => `<span>${esc(x)}</span>`).join("");
 $("#chapters").innerHTML = SEASONS.map((s, i) => `<article class="chapter${i % 2 ? " rev" : ""}">
-  <figure class="ch-media"><span class="ch-disc" aria-hidden="true"></span><span class="ch-year" aria-hidden="true">${esc(s.year)}</span>${pic(s.main, "ch-main")}${pic(s.inset, "ch-inset")}</figure>
+  <figure class="ch-media"><span class="ch-disc" aria-hidden="true"></span><span class="ch-year" aria-hidden="true">${esc(s.year)}</span>${pic(s.main, "ch-main")}${pic(s.inset, "ch-inset", "(max-width: 900px) 50vw, 25vw")}</figure>
   <div class="ch-text"><span class="gr">${esc(s.label)}</span><h3>${esc(s.title)}</h3><p>${esc(s.note)}</p>
     <ul>${s.items.map(([r, t]) => `<li>${CUP}<span><b>${esc(r)}</b> · ${esc(t)}</span></li>`).join("")}</ul></div></article>`).join("");
-$("#reel").innerHTML = SQUAD.map(f => `<figure class="frame">${pic([f.src, f.cap], "")}<figcaption><b>${esc(f.tag)}</b>${esc(f.cap)}</figcaption></figure>`).join("");
+$("#reel").innerHTML = SQUAD.map(f => `<figure class="frame">${pic([f.src, f.cap], "", "(max-width: 760px) 85vw, 50vw")}<figcaption><b>${esc(f.tag)}</b>${esc(f.cap)}</figcaption></figure>`).join("");
 
 /* Squad reel: mouse drag with a little glide, native swipe on touch, arrow buttons, progress bar */
 (() => {
@@ -797,15 +851,60 @@ $("#reel").innerHTML = SQUAD.map(f => `<figure class="frame">${pic([f.src, f.cap
 $("#cabinet").innerHTML = TROPHIES.map(t => `<article class="trophy" tabindex="0">${TROPHY}<span class="tag">${esc(t.tag)}</span><h3>${esc(t.name)}</h3><p>${esc(t.detail)}</p><span class="res">${esc(t.res)}</span></article>`).join("");
 if (GALLERY.length) {
   $("#gallery").hidden = false;
-  $("#galleryGrid").innerHTML = GALLERY.map(g => `<button class="shot${g.tall ? " tall" : ""}${g.solo ? " solo" : ""}" style="grid-column:span ${g.span || 4};grid-row:span ${g.rows || 2}" data-src="${esc(g.src)}" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}" alt="${esc(g.cap)}" loading="lazy"><figcaption>${esc(g.cap)}</figcaption></button>`).join("");
+  $("#galleryGrid").innerHTML = GALLERY.map(g => `<button class="shot${g.tall ? " tall" : ""}${g.solo ? " solo" : ""}" style="grid-column:span ${g.span || 4};grid-row:span ${g.rows || 2}" data-src="${esc(g.src)}" data-cap="${esc(g.cap)}"><img src="${esc(g.src)}"${srcset(g.src, "(max-width: 760px) 92vw, 50vw")} alt="${esc(g.cap)}" loading="lazy" decoding="async"><figcaption>${esc(g.cap)}</figcaption></button>`).join("");
 }
 
 /* Lightbox, copy, top bar */
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-src]"); if (!b) return;
-  $("#lbImg").src = b.dataset.src; $("#lbCap").textContent = b.dataset.cap || ""; $("#lb").showModal();
-});
-$("#lb").addEventListener("click", () => $("#lb").close());
+(() => {
+  const lb = $("#lb"), img = $("#lbImg"); let group = [], idx = 0;
+  const show = i => {
+    idx = (i + group.length) % group.length; const b = group[idx];
+    img.classList.add("swap");
+    const next = new Image(); next.src = b.dataset.src;
+    next.decode().catch(() => {}).then(() => { img.src = b.dataset.src; img.alt = b.dataset.cap || ""; img.classList.remove("swap"); });
+    $("#lbCap").textContent = b.dataset.cap || "";
+    $("#lbCount").textContent = group.length > 1 ? `${idx + 1} / ${group.length}` : "";
+    lb.querySelectorAll(".lb-btn").forEach(x => x.hidden = group.length < 2);
+    [1, -1].forEach(d => { const n = group[(idx + d + group.length) % group.length]; if (n) new Image().src = n.dataset.src; });
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-src]"); if (!b || lb.contains(b)) return;
+    const box = b.closest("#galleryGrid, #reel, #chapters") || document.body;
+    group = [...box.querySelectorAll("[data-src]")]; show(group.indexOf(b)); lb.showModal();
+  });
+  lb.querySelector(".lb-prev").addEventListener("click", e => { e.stopPropagation(); show(idx - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", e => { e.stopPropagation(); show(idx + 1); });
+  lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbCap") lb.close(); });
+  lb.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(idx + 1); if (e.key === "ArrowLeft") show(idx - 1); });
+  let sx = null;
+  img.addEventListener("pointerdown", e => sx = e.clientX);
+  img.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1)); });
+})();
+
+/* Phone menu, and the nav link for the section on screen */
+(() => {
+  const menu = $("#menu"), btn = $(".menu-btn"), links = [...document.querySelectorAll(".top nav a")];
+  menu.innerHTML = links.map((a, i) => `<a href="${a.getAttribute("href")}"><small>0${i + 1}</small>${esc(a.textContent)}</a>`).join("") + '<a class="menu-mail" href="mailto:toan.nguyen031009@gmail.com">toan.nguyen031009@gmail.com</a>';
+  const set = open => { document.body.classList.toggle("menu-open", open); btn.setAttribute("aria-expanded", open); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
+  btn.addEventListener("click", () => set(!document.body.classList.contains("menu-open")));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
+  const all = [...links, ...menu.querySelectorAll("a[href^='#']")];
+  const spy = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    all.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(a => { const t = document.querySelector(a.getAttribute("href")); if (t) spy.observe(t); });
+})();
+
+/* Trophy cabinet: dots that follow the swipe on phones */
+(() => {
+  const cab = $("#cabinet"), dots = $("#cabDots"), cards = [...cab.children];
+  dots.innerHTML = cards.map(() => "<i></i>").join("");
+  const upd = () => { const c = cab.scrollLeft + cab.clientWidth / 2; let k = 0; cards.forEach((x, i) => { if (x.offsetLeft <= c) k = i; }); [...dots.children].forEach((d, i) => d.classList.toggle("on", i === k)); };
+  cab.addEventListener("scroll", upd, { passive: true }); upd();
+})();
 $("#copyMail").addEventListener("click", e => {
   const t = "toan.nguyen031009@gmail.com", label = e.currentTarget.querySelector("span");
   try { navigator.clipboard.writeText(t).then(() => { label.textContent = "Copied"; setTimeout(() => label.textContent = "Copy email", 1800); }, () => {}); } catch {}
@@ -1168,8 +1267,8 @@ if (!window.gsap || reduce) { loader.remove(); }
 else {
   gsap.registerPlugin(ScrollTrigger);
   const intro = gsap.timeline({ defaults: { ease: "power4.out" } });
-  intro.from(".loader b", { scale: .6, opacity: 0, duration: .7 })
-       .to(".loader", { yPercent: -100, duration: .8, ease: "power4.inOut" }, "+=.25")
+  intro.from(".loader b", { scale: .6, opacity: 0, duration: .45 })
+       .to(".loader", { yPercent: -100, duration: .65, ease: "power4.inOut" }, "+=.1")
        .add(() => loader.remove())
        .from(".stripes-layer, .hero-flare", { opacity: 0, duration: 1 }, "-=.5")
        .from(".hero-streak polygon", { scaleX: 0, transformOrigin: "100% 0%", duration: 1, stagger: .12, ease: "power3.inOut" }, "<.1")
@@ -1232,7 +1331,7 @@ else {
   });
 
   /* Squad reel: frames slide in once */
-  gsap.from(".frame", { x: 120, opacity: 0, duration: 1, stagger: .08, ease: "power3.out", scrollTrigger: { trigger: "#reel", start: "top 85%" } });
+  gsap.from(".frame", { x: 120, opacity: 0, duration: 1, stagger: .08, ease: "power3.out", onComplete: () => { const r = $("#reel"); if (r.scrollLeft < 160) r.scrollTo({ left: 0 }); }, scrollTrigger: { trigger: "#reel", start: "top 85%" } });
 
   /* Highlights: screens punch in */
   gsap.from(".clip-screen", { clipPath: "inset(0 100% 0 0)", duration: 1.2, stagger: .15, ease: "power4.inOut", clearProps: "clipPath", scrollTrigger: { trigger: ".hl-grid", start: "top 80%" } });
