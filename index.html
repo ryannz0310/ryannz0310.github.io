@@ -301,7 +301,7 @@ h1, h2, h3, p { margin: 0; }
 .shot-types { display: flex; flex-wrap: wrap; gap: 10px; }
 .shot-type { padding: 12px 18px; border: 2px solid rgba(var(--ice-rgb), .4); background: transparent; color: var(--ice); font: italic 900 13px/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transform: skewX(-10deg); transition: background .25s, border-color .25s, color .25s; }
 .shot-type span { display: inline-block; transform: skewX(10deg); }
-.shot-type small { display: block; margin-top: 5px; font: 700 10px/1 var(--f-body); letter-spacing: .12em; color: var(--mute); transform: skewX(10deg); }
+.shot-type small { display: block; margin-top: 5px; font: 700 11px/1 var(--f-body); letter-spacing: .12em; color: var(--mute); transform: skewX(10deg); }
 .shot-type:hover { border-color: var(--accent-hi); }
 .shot-type[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .shot-type[aria-pressed="true"] small { color: rgba(255, 255, 255, .75); }
@@ -434,7 +434,7 @@ dialog.lb img.swap { opacity: 0; }
   .shot { grid-column: span 2 !important; grid-row: auto !important; aspect-ratio: 3 / 2; }
   .shot.tall { grid-column: span 1 !important; aspect-ratio: 2 / 3; }
   .shot.tall.solo { grid-column: span 2 !important; aspect-ratio: 4 / 5; }
-  .shot figcaption { transform: none; font-size: 10px; padding: 24px 10px 8px; }
+  .shot figcaption { transform: none; font-size: 11px; padding: 24px 10px 8px; }
 }
 
 /* Beyond the pitch */
@@ -460,7 +460,13 @@ dialog.lb img.swap { opacity: 0; }
 .final .big span { color: var(--accent-hi); }
 .final p { margin: 26px auto 0; max-width: 46ch; color: var(--ice); }
 .final .hero-cta { justify-content: center; }
-.mail { font: italic 900 clamp(16px, 1.8vw, 22px)/1 var(--f-display); color: var(--white); user-select: all; }
+.mail { font: italic 900 clamp(16px, 1.8vw, 22px)/1 var(--f-display); color: var(--white); }
+.mail a { display: inline-block; padding: 12px 4px; color: inherit; text-decoration: none; background: linear-gradient(var(--accent-hi), var(--accent-hi)) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size .35s ease, color .25s; }
+.mail a:hover, .mail a:focus-visible { color: var(--accent-hi); background-size: 100% 2px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 200; padding: 12px 18px; background: var(--accent); color: #fff; font: 700 13px/1 var(--f-body); text-decoration: none; transition: top .2s; }
+.skip:focus { top: 12px; }
+footer a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; margin: -10px 0; }
+footer a:hover { color: var(--accent-hi); }
 footer { padding: 26px var(--gutter) calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font: 700 11px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 
 /* Lightbox */
@@ -479,8 +485,10 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nguyen Duc Toan","alternateName":"Ryan","url":"https://ryannz0310.github.io/","image":"https://ryannz0310.github.io/img/og.jpg","email":"mailto:toan.nguyen031009@gmail.com","affiliation":{"@type":"EducationalOrganization","name":"Vinschool Central Park","address":"Ho Chi Minh City, Vietnam"},"knowsAbout":["Football","Left winger"]}</script>
 </head>
 <body>
+<a class="skip" href="#stats">Skip to content</a>
 
 <!-- Brushed-paint texture for the hero number -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -679,7 +687,7 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
     <span class="label" data-rise>Final whistle</span>
     <h2 class="big">Let's <span>talk</span></h2>
     <p data-rise>Coaches, teammates or admissions officers: I'm glad to share match footage and more about the teams I've played for.</p>
-    <p class="mail" data-rise>toan.nguyen031009@gmail.com</p>
+    <p class="mail" data-rise><a href="mailto:toan.nguyen031009@gmail.com">toan.nguyen031009@gmail.com</a></p>
     <div class="hero-cta" data-rise>
       <button class="btn" id="copyMail"><span>Copy email</span></button>
       <a class="btn ghost" href="https://docs.google.com/document/d/1fCfrPmPxMZW4F0GU9t34tQXYumSqC5wBC2aWwJ-gjRU/edit?usp=sharing" target="_blank" rel="noopener"><span>View resume</span></a>
@@ -688,7 +696,7 @@ dialog.lb p { font: 700 13px/1.4 var(--f-body); letter-spacing: .08em; text-tran
 </section>
 </main>
 
-<footer><span>Nguyen Duc Toan · #7</span><span>Sport portfolio · 2026</span></footer>
+<footer><span>Nguyen Duc Toan · #7 · Sport portfolio 2026</span><a href="#home">Back to top <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 14V3M4 7l4-4 4 4"/></svg></a></footer>
 
 <dialog class="lb" id="lb"><button class="lb-close" type="button" aria-label="Close">&times;</button><button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H3M7 4L3 8l4 4"/></svg></button><img id="lbImg" alt=""><p id="lbCap"></p><span class="lb-count" id="lbCount"></span><button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button></dialog>
 
