@@ -1,4 +1,4 @@
-/* Visual layer: hero light shader, film grain, smooth scroll, custom cursor, magnetic buttons, kinetic skew.
+/* Visual layer: hero light shader, film grain, cursor hint tag, gentle button pull.
    Everything here is decoration: if a piece fails or motion is reduced, the page works exactly as before. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,36 +70,6 @@
   })();
 
   if (!window.gsap) return;
-
-  /* ---------- 3. Smooth, weighted scrolling on desktop (Lenis), wired into ScrollTrigger ---------- */
-  let lenis = null;
-  if (window.Lenis && fine && !reduce) {
-    lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: .95 });
-    document.documentElement.style.scrollBehavior = "auto";
-    document.querySelectorAll(".reel, .cabinet, #pitch").forEach(el => el.setAttribute("data-lenis-prevent-wheel", ""));
-    if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-    document.addEventListener("click", e => {
-      const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
-      const id = a.getAttribute("href"); if (id.length < 2) return;
-      const t = document.querySelector(id); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(id === "#home" ? 0 : t, { duration: 1.4 }); history.replaceState(null, "", id);
-      if (id !== "#home") t.setAttribute("tabindex", "-1"), t.focus({ preventScroll: true });
-    });
-    // freeze the page behind the menu and the lightbox
-    const sync = () => (document.body.classList.contains("menu-open") || $("#lb")?.open) ? lenis.stop() : lenis.start();
-    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    const lb = $("#lb"); if (lb) new MutationObserver(sync).observe(lb, { attributes: true, attributeFilter: ["open"] });
-    // kinetic skew: fast scrolling leans the photo walls a little
-    const walls = document.querySelectorAll(".gallery");
-    let skew = 0;
-    lenis.on("scroll", ({ velocity }) => { skew = Math.max(-4, Math.min(4, velocity * .12)); });
-    gsap.ticker.add(() => {
-      const cur = parseFloat(document.documentElement.style.getPropertyValue("--skew")) || 0, nx = cur + (skew - cur) * .12;
-      skew *= .9; document.documentElement.style.setProperty("--skew", Math.abs(nx) < .01 ? "0deg" : nx.toFixed(3) + "deg");
-    });
-    walls.forEach(w => w.classList.add("kinetic"));
-  }
 
   if (!fine || reduce) return;
 
