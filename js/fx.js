@@ -103,28 +103,22 @@
 
   if (!fine || reduce) return;
 
-  /* ---------- 4. Custom cursor: a dot and a ring that labels what a click will do ---------- */
+  /* ---------- 4. Cursor hint: the normal pointer stays; a small tag beside it says what a click does ---------- */
   (() => {
-    const dot = document.createElement("div"), ring = document.createElement("div");
-    dot.className = "cur-dot"; ring.className = "cur-ring"; ring.innerHTML = "<span></span>";
-    [dot, ring].forEach(x => { x.setAttribute("aria-hidden", "true"); document.body.appendChild(x); });
-    document.documentElement.classList.add("has-cursor");
-    const label = ring.firstChild, pos = { x: -100, y: -100 }, rp = { x: -100, y: -100 };
-    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".reel", "Drag"], ["a, button, [role=button], .trophy", ""]];
-    addEventListener("pointermove", e => { pos.x = e.clientX; pos.y = e.clientY; dot.style.transform = `translate(${pos.x}px, ${pos.y}px)`; document.documentElement.classList.remove("cur-out"); }, { passive: true });
-    document.addEventListener("pointerleave", () => document.documentElement.classList.add("cur-out"));
-    addEventListener("pointerdown", () => ring.classList.add("is-down")); addEventListener("pointerup", () => ring.classList.remove("is-down"));
+    const tag = document.createElement("div"); tag.className = "cur-tag"; tag.setAttribute("aria-hidden", "true"); document.body.appendChild(tag);
+    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".reel", "Drag"]];
+    addEventListener("pointermove", e => { tag.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 20}px)`; }, { passive: true });
     document.addEventListener("pointerover", e => {
-      let hit = null; for (const [sel, text] of rules) { if (e.target.closest(sel)) { hit = text; break; } }
-      ring.classList.toggle("is-hover", hit !== null); ring.classList.toggle("is-label", !!hit); label.textContent = hit || "";
+      let hit = ""; for (const [sel, text] of rules) { if (e.target.closest(sel)) { hit = text; break; } }
+      if (hit) tag.textContent = hit; tag.classList.toggle("on", !!hit);
     });
-    gsap.ticker.add(() => { rp.x += (pos.x - rp.x) * .2; rp.y += (pos.y - rp.y) * .2; ring.style.transform = `translate(${rp.x}px, ${rp.y}px)`; });
+    document.addEventListener("pointerleave", () => tag.classList.remove("on"));
   })();
 
-  /* ---------- 5. Magnetic buttons ---------- */
-  document.querySelectorAll(".btn, .reel-btn, .shot-type, .lb-btn, .film-btn, .menu-btn").forEach(el => {
+  /* ---------- 5. Big buttons lean slightly toward the pointer ---------- */
+  document.querySelectorAll(".btn").forEach(el => {
     const xTo = gsap.quickTo(el, "x", { duration: .5, ease: "power3" }), yTo = gsap.quickTo(el, "y", { duration: .5, ease: "power3" });
-    el.addEventListener("pointermove", e => { const b = el.getBoundingClientRect(); xTo((e.clientX - b.left - b.width / 2) * .28); yTo((e.clientY - b.top - b.height / 2) * .38); });
+    el.addEventListener("pointermove", e => { const b = el.getBoundingClientRect(); xTo((e.clientX - b.left - b.width / 2) * .12); yTo((e.clientY - b.top - b.height / 2) * .18); });
     el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
   });
 })();

@@ -377,17 +377,8 @@ dialog.lb img.swap { opacity: 0; }
 html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 .kinetic { transform: skewY(var(--skew, 0deg)); will-change: transform; }
-html.has-cursor, html.has-cursor * { cursor: none !important; }
-.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; }
-.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; mix-blend-mode: difference; }
-.cur-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
-.cur-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(var(--ice-rgb), .65); transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .3s, border-color .3s; }
-.cur-ring span { position: absolute; inset: 0; display: grid; place-items: center; font: italic 900 11px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: #fff; opacity: 0; transform: scale(.6); transition: opacity .25s, transform .35s cubic-bezier(.2, .8, .2, 1); }
-.cur-ring.is-hover::before { transform: scale(1.5); border-color: var(--accent-hi); background: rgba(var(--accent-rgb), .12); }
-.cur-ring.is-label::before { transform: scale(2.3); border-color: transparent; background: var(--accent); box-shadow: 0 0 30px rgba(var(--accent-hi-rgb), .6); }
-.cur-ring.is-label span { opacity: 1; transform: none; }
-.cur-ring.is-down::before { transform: scale(.8); }
-html.cur-out .cur-dot, html.cur-out .cur-ring { opacity: 0; }
+.cur-tag { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; padding: 7px 12px; font: italic 900 11px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--accent); box-shadow: 0 6px 20px rgba(var(--accent-rgb), .45); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); opacity: 0; transition: opacity .2s; }
+.cur-tag.on { opacity: 1; }
 .sec-title { position: relative; }
 .sec-title .sweep { position: absolute; top: -10%; bottom: -10%; left: 0; width: 10px; pointer-events: none; background: linear-gradient(90deg, transparent, #fff, var(--accent-hi), transparent); filter: blur(2px); box-shadow: 0 0 24px 6px rgba(var(--accent-hi-rgb), .7); opacity: 0; transform: skewX(-14deg); }
 
