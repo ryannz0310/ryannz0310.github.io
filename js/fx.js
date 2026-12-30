@@ -1,4 +1,4 @@
-/* Visual layer: hero light shader, film grain, cursor hint tag, gentle button pull.
+/* Visual layer: hero light shader, film grain, scroll lean, cursor ring, magnetic buttons, 3D photo tilt.
    Everything here is decoration: if a piece fails or motion is reduced, the page works exactly as before. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -73,22 +73,61 @@
 
   if (!fine || reduce) return;
 
-  /* ---------- 4. Cursor hint: the normal pointer stays; a small tag beside it says what a click does ---------- */
+  /* ---------- 3. Photo wall leans a little with scroll speed (native scrolling, no hijack) ---------- */
   (() => {
-    const tag = document.createElement("div"); tag.className = "cur-tag"; tag.setAttribute("aria-hidden", "true"); document.body.appendChild(tag);
-    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".reel", "Drag"]];
-    addEventListener("pointermove", e => { tag.style.transform = `translate(${e.clientX + 18}px, ${e.clientY + 20}px)`; }, { passive: true });
-    document.addEventListener("pointerover", e => {
-      let hit = ""; for (const [sel, text] of rules) { if (e.target.closest(sel)) { hit = text; break; } }
-      if (hit) tag.textContent = hit; tag.classList.toggle("on", !!hit);
-    });
-    document.addEventListener("pointerleave", () => tag.classList.remove("on"));
+    const wall = $(".gallery"); if (!wall || reduce) return;
+    const skewTo = gsap.quickTo(wall, "skewY", { duration: .6, ease: "power3" });
+    let lastY = scrollY, lastT = performance.now(), idle;
+    addEventListener("scroll", () => {
+      const now = performance.now(), v = (scrollY - lastY) / Math.max(8, now - lastT); lastY = scrollY; lastT = now;
+      skewTo(Math.max(-2.5, Math.min(2.5, v * 1.4)));
+      clearTimeout(idle); idle = setTimeout(() => skewTo(0), 90);
+    }, { passive: true });
   })();
 
-  /* ---------- 5. Big buttons lean slightly toward the pointer ---------- */
-  document.querySelectorAll(".btn").forEach(el => {
-    const xTo = gsap.quickTo(el, "x", { duration: .5, ease: "power3" }), yTo = gsap.quickTo(el, "y", { duration: .5, ease: "power3" });
-    el.addEventListener("pointermove", e => { const b = el.getBoundingClientRect(); xTo((e.clientX - b.left - b.width / 2) * .12); yTo((e.clientY - b.top - b.height / 2) * .18); });
+  if (!fine || reduce) return;
+
+  /* ---------- 4. Cursor ring: follows the normal pointer and says what a click does ---------- */
+  (() => {
+    const ring = document.createElement("div"); ring.className = "cur-ring"; ring.innerHTML = "<span></span>"; ring.setAttribute("aria-hidden", "true");
+    document.body.appendChild(ring);
+    const label = ring.firstChild, pos = { x: -100, y: -100 }, rp = { x: -100, y: -100 };
+    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".reel", "Drag"], ["a, button, [role=button], .trophy", ""]];
+    addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; pos.x = e.clientX; pos.y = e.clientY; ring.classList.remove("is-out"); }, { passive: true });
+    document.addEventListener("pointerleave", () => ring.classList.add("is-out"));
+    addEventListener("pointerdown", () => ring.classList.add("is-down")); addEventListener("pointerup", () => ring.classList.remove("is-down"));
+    document.addEventListener("pointerover", e => {
+      let hit = null; for (const [sel, text] of rules) { if (e.target.closest(sel)) { hit = text; break; } }
+      ring.classList.toggle("is-hover", hit !== null); ring.classList.toggle("is-label", !!hit); if (hit) label.textContent = hit;
+    });
+    gsap.ticker.add(() => {
+      rp.x += (pos.x - rp.x) * .38; rp.y += (pos.y - rp.y) * .38;
+      ring.style.transform = `translate3d(${rp.x.toFixed(1)}px, ${rp.y.toFixed(1)}px, 0)`;
+    });
+  })();
+
+  /* ---------- 5. Magnetic buttons ---------- */
+  document.querySelectorAll(".btn, .reel-btn, .shot-type, .film-btn, .lb-btn").forEach(el => {
+    const k = el.classList.contains("btn") ? .25 : .15;
+    const xTo = gsap.quickTo(el, "x", { duration: .45, ease: "power3" }), yTo = gsap.quickTo(el, "y", { duration: .45, ease: "power3" });
+    el.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const b = el.getBoundingClientRect(); xTo((e.clientX - b.left - b.width / 2) * k); yTo((e.clientY - b.top - b.height / 2) * k * 1.3); });
     el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
   });
+
+  /* ---------- 6. Photos tilt in 3D toward the pointer, with a light sheen ---------- */
+  const tilt = (el, max) => {
+    gsap.set(el, { transformPerspective: 900 });
+    const rx = gsap.quickTo(el, "rotationX", { duration: .5, ease: "power3" }), ry = gsap.quickTo(el, "rotationY", { duration: .5, ease: "power3" });
+    el.classList.add("tilt");
+    el.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const b = el.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+      ry((x - .5) * max); rx((.5 - y) * max * .8);
+      el.style.setProperty("--sx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--sy", (y * 100).toFixed(1) + "%");
+    });
+    el.addEventListener("pointerleave", () => { rx(0); ry(0); });
+  };
+  document.querySelectorAll("#galleryGrid .shot").forEach(el => tilt(el, 9));
+  document.querySelectorAll(".ch-main, .frame").forEach(el => tilt(el, 7));
+  document.querySelectorAll(".film").forEach(el => tilt(el, 4));
 })();
