@@ -43,20 +43,21 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m");
-    const scale = .5, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+    const scale = .4, mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     const size = () => { const w = hero.clientWidth, h = hero.clientHeight; cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale)); gl.viewport(0, 0, cv.width, cv.height); };
     size(); addEventListener("resize", size);
     if (fine) hero.addEventListener("pointermove", e => { const b = hero.getBoundingClientRect(); mouse.tx = (e.clientX - b.left) / b.width - .5; mouse.ty = .5 - (e.clientY - b.top) / b.height; });
-    let on = true, last = 0, t0 = performance.now();
+    let seen = false, raf = 0, last = 0, t0 = performance.now();
     const draw = now => {
       mouse.x += (mouse.tx - mouse.x) * .05; mouse.y += (mouse.ty - mouse.y) * .05;
       gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, (now - t0) / 1000 + 20); gl.uniform2f(uM, mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    const loop = now => { if (!on) return; if (now - last > 33) { draw(now); last = now; } requestAnimationFrame(loop); };
+    const loop = now => { raf = 0; if (!seen || document.hidden) return; if (now - last > 30) { draw(now); last = now; } raf = requestAnimationFrame(loop); };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
     if (reduce) { draw(performance.now()); return; }
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) requestAnimationFrame(loop); }).observe(hero);
-    document.addEventListener("visibilitychange", () => { on = !document.hidden; if (on) requestAnimationFrame(loop); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(hero);
+    document.addEventListener("visibilitychange", wake);
   })();
 
   /* ---------- 2. Film grain over the whole page ---------- */
@@ -92,7 +93,7 @@
     const ring = document.createElement("div"); ring.className = "cur-ring"; ring.innerHTML = "<span></span>"; ring.setAttribute("aria-hidden", "true");
     document.body.appendChild(ring);
     const label = ring.firstChild, pos = { x: -100, y: -100 }, rp = { x: -100, y: -100 };
-    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".reel", "Drag"], ["a, button, [role=button], .trophy", ""]];
+    const rules = [["[data-src]", "View"], [".film-play, .clip-screen", "Play"], [".pitch", "Shoot"], [".cup3d canvas", "Spin"], [".reel", "Drag"], ["a, button, [role=button], .trophy", ""]];
     addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; pos.x = e.clientX; pos.y = e.clientY; ring.classList.remove("is-out"); }, { passive: true });
     document.addEventListener("pointerleave", () => ring.classList.add("is-out"));
     addEventListener("pointerdown", () => ring.classList.add("is-down")); addEventListener("pointerup", () => ring.classList.remove("is-down"));
@@ -101,6 +102,7 @@
       ring.classList.toggle("is-hover", hit !== null); ring.classList.toggle("is-label", !!hit); if (hit) label.textContent = hit;
     });
     gsap.ticker.add(() => {
+      if (Math.abs(pos.x - rp.x) + Math.abs(pos.y - rp.y) < .1) return;
       rp.x += (pos.x - rp.x) * .38; rp.y += (pos.y - rp.y) * .38;
       ring.style.transform = `translate3d(${rp.x.toFixed(1)}px, ${rp.y.toFixed(1)}px, 0)`;
     });
